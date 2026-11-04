@@ -6,6 +6,7 @@ namespace App\AI\Tools;
 
 use NeuronAI\Tools\PropertyType;
 use NeuronAI\Tools\Tool;
+use NeuronAI\Tools\ToolOutput;
 use NeuronAI\Tools\ToolProperty;
 
 class RelativeDateMapperTool extends Tool
@@ -18,13 +19,13 @@ class RelativeDateMapperTool extends Tool
     {
         return [
             ToolProperty::make(
-                name: 'relative_input',
+                name: 'input',
                 type: PropertyType::STRING,
                 description: 'The user\'s relative date expression (e.g., "yesterday", "last friday", "3 days ago", "next monday")',
                 required: true,
             ),
             ToolProperty::make(
-                name: 'current_date',
+                name: 'currentDate',
                 type: PropertyType::STRING,
                 description: 'The anchor/reference date (YYYY-MM-DD format). Defaults to today if not provided. Crucial for AI agent context to ensure consistency.',
                 required: false,
@@ -32,23 +33,23 @@ class RelativeDateMapperTool extends Tool
         ];
     }
 
-    public function __invoke(string $relative_input, ?string $current_date = null): string
+    public function __invoke(string $input, ?string $currentDate = null): ToolOutput
     {
-        $input = trim(mb_strtolower($relative_input, 'UTF-8'));
+        $input = trim(mb_strtolower($input, 'UTF-8'));
 
         try {
-            $base = $current_date ? new \DateTime($current_date) : new \DateTime('now');
+            $base = $currentDate ? new \DateTime($currentDate) : new \DateTime('now');
             $targetDate = clone $base;
 
             try {
                 $targetDate->modify($input);
             } catch (\Exception) {
-                return 'Could not parse date expression: "'.$relative_input.'" is not a valid relative date.';
+                return ToolOutput::error('Could not parse date expression: "'.$input.'" is not a valid relative date.');
             }
 
-            return $targetDate->format('Y-m-d');
+            return ToolOutput::text($targetDate->format('Y-m-d'));
         } catch (\Throwable $e) {
-            return 'Parsing error: '.$e->getMessage();
+            return ToolOutput::error('Parsing error: '.$e->getMessage());
         }
     }
 }

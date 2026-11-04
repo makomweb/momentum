@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\AI\RAG;
 
+use App\AI\Tools\RelativeDateMapperTool;
 use App\Entity\User;
 use App\Momentum\AthleteInterface;
 use App\Momentum\HeartRate;
@@ -15,6 +16,8 @@ use NeuronAI\Providers\AIProviderInterface;
 use NeuronAI\RAG\Embeddings\EmbeddingsProviderInterface;
 use NeuronAI\RAG\RAG;
 use NeuronAI\RAG\VectorStore\VectorStoreInterface;
+use NeuronAI\Tools\ToolInterface;
+use NeuronAI\Tools\Toolkits\ToolkitInterface;
 
 class MyChatbot extends RAG
 {
@@ -63,6 +66,16 @@ class MyChatbot extends RAG
     protected function vectorStore(): VectorStoreInterface
     {
         return $this->adapter->createVectorStore();
+    }
+
+    /**
+     * @return ToolInterface[]|ToolkitInterface[]
+     */
+    protected function tools(): array
+    {
+        return [
+            new RelativeDateMapperTool(),
+        ];
     }
 
     private function createAthlete(int $stravaUserId): AthleteInterface
