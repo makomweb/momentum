@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\AI\RAG;
 
+use App\AI\Tools\RelativeDateMapperTool;
 use NeuronAI\Agent\Agent;
 use NeuronAI\Agent\SystemPrompt;
 use NeuronAI\Providers\AIProviderInterface;
@@ -34,7 +35,9 @@ class MyAgent extends Agent
      */
     protected function tools(): array
     {
-        return [];
+        return [
+            new RelativeDateMapperTool(),
+        ];
     }
 
     /**
