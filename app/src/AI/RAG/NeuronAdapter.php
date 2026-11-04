@@ -16,8 +16,10 @@ final class NeuronAdapter implements NeuronAdapterInterface
 {
     private ?int $stravaUserId = null;
 
-    public function __construct(private readonly Config $config)
-    {
+    public function __construct(
+        private readonly Config $config,
+        private string $vectorStoreDirectory,
+    ) {
     }
 
     public function setStravaUserId(int $stravaUserId): void
@@ -46,7 +48,7 @@ final class NeuronAdapter implements NeuronAdapterInterface
         assert(is_int($this->stravaUserId), sprintf('Call %s::setStravaId() first!', __CLASS__));
 
         return new FileVectorStore(
-            directory: __DIR__,
+            directory: $this->vectorStoreDirectory,
             name: sprintf('strava_activities_%d', $this->stravaUserId)
         );
     }
