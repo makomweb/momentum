@@ -7,7 +7,6 @@ namespace App\AI\RAG;
 use App\AI\Tools\RelativeDateMapperTool;
 use App\Repository\AthleteRepository;
 use App\Strava\ActivityRepositoryInterface;
-use NeuronAI\Agent\SystemPrompt;
 use NeuronAI\Chat\Messages\SystemMessage;
 use NeuronAI\Observability\LogListener;
 use NeuronAI\Observability\ObservabilityEvent;

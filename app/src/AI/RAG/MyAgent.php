@@ -6,7 +6,6 @@ namespace App\AI\RAG;
 
 use App\AI\Tools\RelativeDateMapperTool;
 use NeuronAI\Agent\Agent;
-use NeuronAI\Agent\SystemPrompt;
 use NeuronAI\Chat\Messages\SystemMessage;
 use NeuronAI\Providers\AIProviderInterface;
 use NeuronAI\Tools\ToolInterface;
