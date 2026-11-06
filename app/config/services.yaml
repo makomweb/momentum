@@ -79,6 +79,10 @@ services:
     App\Strava\API\TokenCacheInterface:
         alias: App\Strava\TokenCache
 
+    App\AI\RAG\NeuronAdapter:
+        arguments:
+            $vectorStoreDirectory: '%kernel.project_dir%/var/vector_store'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
