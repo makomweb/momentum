@@ -42,10 +42,34 @@
             </div>
 
             <div>
-                <h2 class="text-sm font-semibold mb-2">{{ 'about.privacy'|trans }}</h2>
-                <p class="text-gray-700 text-sm">
-                    {{ 'about.privacy_text_1'|trans }} <strong>{{ 'about.privacy_text_2'|trans }}</strong> {{ 'about.privacy_text_3'|trans }}
-                </p>
+                <h2 class="text-sm font-semibold mb-2">{{ 'about.data_handling'|trans }}</h2>
+                <p class="text-gray-700 text-sm mb-2">{{ 'about.data_handling_intro'|trans }}</p>
+                <ul class="text-gray-700 text-sm space-y-1 list-disc list-inside">
+                    <li>{{ 'about.data_handling_read_only'|trans }}</li>
+                    <li>{{ 'about.data_handling_local'|trans }}</li>
+                    <li>{{ 'about.data_handling_no_tracking'|trans }}</li>
+                    <li>{{ 'about.data_handling_oauth'|trans }}</li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-semibold mb-2">{{ 'about.security'|trans }}</h2>
+                <ul class="text-gray-700 text-sm space-y-1 list-disc list-inside">
+                    <li>{{ 'about.security_encryption'|trans }}</li>
+                    <li>{{ 'about.security_https'|trans }}</li>
+                    <li>{{ 'about.security_your_infra'|trans }}</li>
+                </ul>
+            </div>
+
+            <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                <h2 class="text-sm font-semibold mb-2">{{ 'about.legal_links'|trans }}</h2>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <a href="{{ path('legal_imprint') }}" class="text-sky-600 hover:underline text-sm">{{ 'about.imprint'|trans }}</a>
+                    <span class="text-gray-400 hidden sm:inline">•</span>
+                    <a href="{{ path('legal_privacy') }}" class="text-sky-600 hover:underline text-sm">{{ 'about.privacy_policy'|trans }}</a>
+                    <span class="text-gray-400 hidden sm:inline">•</span>
+                    <a href="{{ path('legal_terms') }}" class="text-sky-600 hover:underline text-sm">{{ 'about.terms_of_service'|trans }}</a>
+                </div>
             </div>
 
             <div>
