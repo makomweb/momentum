@@ -163,10 +163,23 @@ about:
   license_name: 'MIT License'
   license_info: '. This is a permissive open-source license that allows you to use, modify, and distribute the software freely.'
   read_license: 'Read the full license'
-  privacy: 'Data Privacy'
-  privacy_text_1: 'Momentum'
-  privacy_text_2: 'only reads'
-  privacy_text_3: 'your activity data from Strava. It does not modify, delete, or alter any data on your Strava account. Your activities are analyzed locally to provide insights without any changes being made to Strava.'
+  data_handling: 'Data Handling'
+  data_handling_intro: 'Momentum works with your Strava activity data. Here''s the important information:'
+  data_handling_read_only: 'Read-only access: Momentum reads your activities from the Strava API but never modifies or deletes data in your Strava account.'
+  data_handling_local: 'Local processing: Your data is analyzed and stored where the application runs (locally or on your infrastructure).'
+  data_handling_no_tracking: 'No tracking: Momentum collects no telemetry, cookies, or tracking data.'
+  data_handling_oauth: 'OAuth 2.0: Authentication happens only through Strava – we never store your password.'
+  security: 'Security & Privacy'
+  security_encryption: 'Encryption: OAuth tokens are encrypted and stored locally.'
+  security_https: 'HTTPS: All data transfers are encrypted (required for production setups).'
+  security_your_infra: 'Your infrastructure: You have full control over where and how your data is stored.'
+  legal_links: 'Legal Information'
+  imprint: 'Imprint'
+  privacy_policy: 'Privacy Policy'
+  terms_of_service: 'Terms of Service'
+  imprint_text: 'Complete information about the operator, contact, and legal representatives.'
+  privacy_policy_text: 'Detailed information about data processing, storage, and your rights under GDPR.'
+  terms_text: 'Conditions for using this application.'
   technology: 'Technology'
   built_with: 'Built with'
   tech_1: 'Symfony 8'
@@ -177,6 +190,121 @@ about:
   open_source: 'Open Source'
   open_source_text: 'Momentum is completely open source and free to use. The source code is available on GitHub, and community contributions are welcome. Join us in improving activity analysis for athletes everywhere.'
   back_to_activities: 'Back to activities'
+
+# Legal pages
+legal:
+  imprint:
+    title: 'Imprint'
+    subtitle: 'Information according to § 5 TMG (Teleservices Media Act)'
+    responsible: 'Responsible for the content'
+    contact: 'Contact'
+    contact_data_processing: 'Contact for data protection questions'
+    contact_data_protection_officer: 'Data Protection Officer'
+    notice: 'Note: Please replace these placeholders with your actual contact information and business details.'
+    not_configured: 'Imprint not configured'
+    setup_required: 'Configuration required'
+    data_protection: 'Data Protection'
+    data_protection_info: 'Information about data processing can be found in our Privacy Policy.'
+    liability: 'Disclaimer'
+    liability_content: 'As a service provider, we are responsible for our own content on these pages according to general law. However, as a service provider, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.'
+    link_disclaimer: 'External links: Despite careful content control, we do not assume liability for the content of external links. The operators of linked pages are solely responsible for their content.'
+  
+  privacy:
+    title: 'Privacy Policy'
+    subtitle: 'Information about the processing of personal data'
+    effective_date: 'Effective date'
+    controller: 'Responsible Party'
+    scope: 'Scope'
+    scope_text: 'This privacy policy explains how Momentum processes personal data.'
+    
+    data_collection:
+      title: 'What data do we collect?'
+      strava_id: 'Strava ID: Your unique Strava user identifier (provided by Strava)'
+      strava_activities: 'Strava activity data: Your running, cycling, and other sports activities synced via the Strava API'
+      stream_data: 'Stream data: GPS, pace, heart rate, elevation, and other metrics (when available via Strava)'
+      profile_settings: 'Profile settings: Heart rate thresholds and other configurations you enter'
+      oauth_tokens: 'OAuth tokens: Encrypted and stored locally for authentication with Strava'
+    
+    data_usage:
+      title: 'What do we use your data for?'
+      analysis: 'Activity analysis: To analyze your training and performance data'
+      visualization: 'Visualization: To display charts and metrics'
+      local_processing: 'Local processing: All calculations happen locally'
+      no_sharing: 'No sharing: Your data is never shared with third parties or sold'
+    
+    data_storage:
+      title: 'Where and how long is your data stored?'
+      local_storage: 'Local storage: Your data is stored where Momentum runs (your own infrastructure)'
+      encryption: 'Encryption: OAuth tokens are encrypted when stored'
+      retention: 'Retention: Data is stored as long as you use the application, unless you delete it manually'
+      deletion: 'Deletion: You can reset your cache anytime in profile settings to delete data'
+    
+    data_rights:
+      title: 'Your Rights (GDPR)'
+      access: 'Right of access: You can find out what data is stored about you at any time'
+      correction: 'Right to correction: You can correct incorrect data'
+      erasure: 'Right to be forgotten: You can log out and delete your data at any time'
+      portability: 'Data portability: You can export your data (possible via Strava)'
+      contact_note: 'To exercise these rights, contact us via the Imprint page'
+    
+    third_parties:
+      title: 'Third Parties and APIs'
+      strava: 'Strava API: Your activities are retrieved from Strava via OAuth 2.0. Read Strava''s Privacy Policy for their data policies'
+      hosting: 'Hosting: Depending on where Momentum is hosted, additional privacy policies may apply'
+    
+    security:
+      title: 'Security Measures'
+      encryption: 'SSL/TLS encryption for all data transfers'
+      token_encryption: 'Encryption of OAuth tokens when stored'
+      local_control: 'You have full control over your infrastructure and can implement additional security measures'
+    
+    contact:
+      title: 'Contact'
+      contact_text: 'Questions about privacy? Contact us via the contact information on the Imprint page.'
+  
+  terms:
+    title: 'Terms of Service'
+    subtitle: 'Conditions for using Momentum'
+    effective_date: 'Effective date'
+    
+    acceptance:
+      title: 'Acceptance of Terms'
+      text: 'By using Momentum, you agree to these terms. If you do not accept them, you may not use the application.'
+    
+    license:
+      title: 'License'
+      text: 'Momentum is provided under the MIT License. This allows you to use, modify, and distribute it freely, subject to the license terms. Read the full license at opensource.org.'
+    
+    usage_restrictions:
+      title: 'Usage Restrictions'
+      no_abuse: 'You may not abuse the application to overload Strava or other services'
+      no_scraping: 'Automated web scraping or data harvesting is not permitted'
+      no_reverse_engineering: 'Reverse engineering or decompilation is prohibited (except as permitted by license)'
+      comply_laws: 'You must comply with all applicable laws and Strava''s Terms of Service'
+    
+    intellectual_property:
+      title: 'Intellectual Property Rights'
+      open_source: 'Momentum is open source. The source code is available and can be used under the MIT License'
+      strava_data: 'Strava data: You acknowledge that Strava retains ownership of Strava data'
+      content: 'Content: All content in this application is under the MIT License unless otherwise stated'
+    
+    warranty_disclaimer:
+      title: 'Warranty Disclaimer'
+      as_is: 'Momentum is provided "as is" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED'
+      no_liability: 'The developer assumes no liability for data loss, errors, or other damages arising from use'
+      self_hosted: 'Because the application is self-hosted, you are responsible for the security and privacy of your infrastructure'
+    
+    changes:
+      title: 'Changes to Terms'
+      text: 'We may change these terms at any time. Changes become effective when this page is updated. Your continued use constitutes acceptance of the new terms.'
+    
+    governing_law:
+      title: 'Governing Law'
+      text: 'These terms are governed by the laws of the country/region where the application is hosted. For open-source projects, typically the developer''s jurisdiction applies.'
+    
+    contact:
+      title: 'Contact'
+      contact_text: 'Questions about the terms? Contact us via the Imprint page.'
 
 # Share
 share:

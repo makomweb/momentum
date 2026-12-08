@@ -163,10 +163,23 @@ about:
   license_name: 'MIT-Lizenz'
   license_info: ' veröffentlicht. Dies ist eine permissive Open-Source-Lizenz, die dir erlaubt, die Software frei zu nutzen, zu ändern und zu verteilen.'
   read_license: 'Lies die vollständige Lizenz'
-  privacy: 'Datenschutz'
-  privacy_text_1: 'Momentum'
-  privacy_text_2: 'liest nur'
-  privacy_text_3: 'deine Aktivitätsdaten von Strava. Es ändert, löscht oder verändert keine Daten in deinem Strava-Konto. Deine Aktivitäten werden lokal analysiert, um Einblicke zu geben, ohne dass Änderungen an Strava vorgenommen werden.'
+  data_handling: 'Datenverarbeitung'
+  data_handling_intro: 'Momentum arbeitet mit deinen Strava-Aktivitätsdaten. Hier sind die wichtigsten Informationen:'
+  data_handling_read_only: 'Lesezugriff nur: Momentum liest deine Aktivitäten von der Strava API, ändert oder löscht aber niemals Daten in deinem Strava-Konto.'
+  data_handling_local: 'Lokale Verarbeitung: Deine Daten werden analysiert und gespeichert, wo die Anwendung läuft (lokal oder auf deiner Infrastruktur).'
+  data_handling_no_tracking: 'Keine Verfolgung: Momentum sammelt keine Telemetrie, Cookies oder Verfolgungsdaten.'
+  data_handling_oauth: 'OAuth 2.0: Authentifizierung erfolgt nur über Strava – wir speichern dein Passwort nie.'
+  security: 'Sicherheit & Datenschutz'
+  security_encryption: 'Verschlüsselung: OAuth-Token werden verschlüsselt lokal gespeichert.'
+  security_https: 'HTTPS: Alle Datenübertragungen sind verschlüsselt (bei Produktionssetups erforderlich).'
+  security_your_infra: 'Deine Infrastruktur: Du kontrollierst vollständig, wo und wie deine Daten gespeichert werden.'
+  legal_links: 'Rechtliche Informationen'
+  imprint: 'Impressum'
+  privacy_policy: 'Datenschutzerklärung'
+  terms_of_service: 'Nutzungsbedingungen'
+  imprint_text: 'Vollständige Angaben zum Betreiber, Kontakt und gesetzliche Vertreter.'
+  privacy_policy_text: 'Detaillierte Informationen zur Datenverarbeitung, Speicherung und deinen Rechten unter DSGVO.'
+  terms_text: 'Bedingungen für die Nutzung dieser Anwendung.'
   technology: 'Technologie'
   built_with: 'Gebaut mit'
   tech_1: 'Symfony 8'
@@ -177,6 +190,121 @@ about:
   open_source: 'Open Source'
   open_source_text: 'Momentum ist vollständig Open Source und kostenlos. Der Quellcode ist auf GitHub verfügbar, und Community-Beiträge sind willkommen. Hilf uns, die Aktivitätsanalyse für Athleten überall zu verbessern.'
   back_to_activities: 'Zurück zu Aktivitäten'
+
+# Legal pages
+legal:
+  imprint:
+    title: 'Impressum'
+    subtitle: 'Angaben gemäß § 5 TMG (Telemediengesetz)'
+    responsible: 'Verantwortlich für den Inhalt'
+    contact: 'Kontakt'
+    contact_data_processing: 'Kontakt für Datenschutzfragen'
+    contact_data_protection_officer: 'Datenschutzbeauftragter'
+    notice: 'Hinweis: Bitte ersetze diese Platzhalter mit deinen tatsächlichen Kontaktdaten und Unternehmensangaben.'
+    not_configured: 'Impressum nicht konfiguriert'
+    setup_required: 'Konfiguration erforderlich'
+    data_protection: 'Datenschutz'
+    data_protection_info: 'Informationen zur Datenverarbeitung findest du in unserer Datenschutzerklärung.'
+    liability: 'Haftungsausschluss'
+    liability_content: 'Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.'
+    link_disclaimer: 'Externe Links: Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Die Betreiber der verlinkten Seiten sind allein für deren Inhalte verantwortlich.'
+  
+  privacy:
+    title: 'Datenschutzerklärung'
+    subtitle: 'Informationen zur Verarbeitung personenbezogener Daten'
+    effective_date: 'Gültig ab'
+    controller: 'Verantwortlicher'
+    scope: 'Geltungsbereich'
+    scope_text: 'Diese Datenschutzerklärung erklärt, wie Momentum personenbezogene Daten verarbeitet.'
+    
+    data_collection:
+      title: 'Welche Daten erfassen wir?'
+      strava_id: 'Strava-ID: Dein eindeutiger Strava-Benutzer-Identifikator (von Strava bereitgestellt)'
+      strava_activities: 'Strava-Aktivitätsdaten: Deine Lauf-, Rad- und anderen sportlichen Aktivitäten, die über die Strava API synchronisiert werden'
+      stream_data: 'Stream-Daten: GPS, Tempo, Herzfrequenz, Höhe und andere Metriken (wenn über Strava verfügbar)'
+      profile_settings: 'Profileinstellungen: Herzfrequenz-Schwellwerte und andere Konfigurationen, die du eingibst'
+      oauth_tokens: 'OAuth-Tokens: Verschlüsselt lokal gespeichert für die Authentifizierung bei Strava'
+    
+    data_usage:
+      title: 'Wofür verwenden wir deine Daten?'
+      analysis: 'Aktivitätsanalyse: Um deine Trainings- und Leistungsdaten zu analysieren'
+      visualization: 'Visualisierung: Um Diagramme und Metriken anzuzeigen'
+      local_processing: 'Lokale Verarbeitung: Alle Berechnungen finden lokal statt'
+      no_sharing: 'Keine Weitergabe: Deine Daten werden niemals mit Dritten geteilt oder verkauft'
+    
+    data_storage:
+      title: 'Wo und wie lange werden deine Daten gespeichert?'
+      local_storage: 'Lokale Speicherung: Deine Daten werden dort gespeichert, wo Momentum läuft (deine eigene Infrastruktur)'
+      encryption: 'Verschlüsselung: OAuth-Tokens werden verschlüsselt gespeichert'
+      retention: 'Aufbewahrung: Daten werden so lange gespeichert, wie du die Anwendung nutzt, es sei denn, du löschst sie manuell'
+      deletion: 'Löschung: Du kannst deinen Cache über die Profileinstellungen jederzeit zurücksetzen, um Daten zu löschen'
+    
+    data_rights:
+      title: 'Deine Rechte (DSGVO)'
+      access: 'Auskunftsrecht: Du kannst jederzeit erfahren, welche Daten über dich gespeichert sind'
+      correction: 'Berichtigungsrecht: Du kannst falsche Daten korrigieren'
+      erasure: 'Recht auf Vergessenwerden: Du kannst dich jederzeit abmelden und deine Daten löschen'
+      portability: 'Datenportabilität: Du kannst deine Daten exportieren (über Strava möglich)'
+      contact_note: 'Um diese Rechte auszuüben, kontaktiere uns über die Impressum-Seite'
+    
+    third_parties:
+      title: 'Drittanbieter und APIs'
+      strava: 'Strava API: Deine Aktivitäten werden von Strava über OAuth 2.0 abgerufen. Lies die Datenschutzerklärung von Strava für deren Datenrichtlinien'
+      hosting: 'Hosting: Je nachdem, wo Momentum gehostet wird, können zusätzliche Datenschutzrichtlinien gelten'
+    
+    security:
+      title: 'Sicherheitsmaßnahmen'
+      encryption: 'SSL/TLS-Verschlüsselung für alle Datenübertragungen'
+      token_encryption: 'Verschlüsselung von OAuth-Tokens beim Speichern'
+      local_control: 'Du hast vollständige Kontrolle über deine Infrastruktur und kannst zusätzliche Sicherheitsmaßnahmen implementieren'
+    
+    contact:
+      title: 'Kontakt'
+      contact_text: 'Fragen zum Datenschutz? Kontaktiere uns über die Kontaktinformationen auf der Impressum-Seite.'
+  
+  terms:
+    title: 'Nutzungsbedingungen'
+    subtitle: 'Bedingungen für die Nutzung von Momentum'
+    effective_date: 'Gültig ab'
+    
+    acceptance:
+      title: 'Akzeptanz der Bedingungen'
+      text: 'Durch die Nutzung von Momentum erklärst du dich mit diesen Bedingungen einverstanden. Wenn du sie nicht akzeptierst, darfst du die Anwendung nicht verwenden.'
+    
+    license:
+      title: 'Lizenz'
+      text: 'Momentum wird unter der MIT-Lizenz bereitgestellt. Dies erlaubt dir die freie Nutzung, Modifikation und Verbreitung, unterliegt aber den Lizenzbedingungen. Lies die vollständige Lizenz auf opensource.org.'
+    
+    usage_restrictions:
+      title: 'Nutzungsbeschränkungen'
+      no_abuse: 'Du darfst die Anwendung nicht missbrauchen, um Strava oder andere Dienste zu überlasten'
+      no_scraping: 'Automatisiertes Web-Scraping oder Datenabschöpfung ist nicht gestattet'
+      no_reverse_engineering: 'Reverse Engineering oder Dekompilierung ist untersagt (soweit nicht durch Lizenz erlaubt)'
+      comply_laws: "Du musst alle geltenden Gesetze und Strava's Nutzungsbedingungen einhalten"
+    
+    intellectual_property:
+      title: 'Geistige Eigentumsrechte'
+      open_source: 'Momentum ist Open Source. Der Quellcode ist verfügbar und kann gemäß MIT-Lizenz verwendet werden'
+      strava_data: 'Strava-Daten: Du erkennst an, dass Strava die Eigentumsrechte an Strava-Daten behält'
+      content: 'Inhalte: Alle Inhalte dieser Anwendung stehen unter der MIT-Lizenz, sofern nicht anders angegeben'
+    
+    warranty_disclaimer:
+      title: 'Haftungsausschluss'
+      as_is: 'Momentum wird "wie besehen" bereitgestellt, OHNE GEWÄHRLEISTUNG JEGLICHER ART, WEDER AUSDRÜCKLICH NOCH STILLSCHWEIGEND'
+      no_liability: 'Der Entwickler übernimmt keine Haftung für Datenverlust, Fehler oder andere Schäden, die durch die Nutzung entstehen'
+      self_hosted: 'Da die Anwendung selbst gehostet wird, trägst du die Verantwortung für Sicherheit und Datenschutz deiner Infrastruktur'
+    
+    changes:
+      title: 'Änderungen an den Bedingungen'
+      text: 'Wir können diese Bedingungen jederzeit ändern. Änderungen werden durch Aktualisierung dieser Seite wirksam. Deine fortgesetzte Nutzung gilt als Akzeptanz der neuen Bedingungen.'
+    
+    governing_law:
+      title: 'Anwendbares Recht'
+      text: 'Diese Bedingungen unterliegen den Gesetzen des Landes/der Region, in dem/der die Anwendung gehostet wird. Für Open-Source-Projekte gelten typischerweise die Gesetze des Entwicklers.'
+    
+    contact:
+      title: 'Kontakt'
+      contact_text: 'Fragen zu den Bedingungen? Kontaktiere uns über die Impressum-Seite.'
 
 # Share
 share:

@@ -1,0 +1,107 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'legal.privacy.title'|trans }} - Momentum{% endblock %}
+
+{% block body_class %}class="bg-gray-50 flex flex-col min-h-screen"{% endblock %}
+
+{% block body %}
+{% include 'components/_header.html.twig' %}
+
+<main class="max-w-3xl mx-auto px-4 py-8 flex-grow">
+    <section class="bg-white rounded border border-gray-200">
+        <div class="border-b border-gray-200 p-4">
+            <h1 class="text-2xl font-bold mb-1">{{ 'legal.privacy.title'|trans }}</h1>
+            <p class="text-gray-600 text-sm">{{ 'legal.privacy.subtitle'|trans }}</p>
+        </div>
+
+        <div class="p-4 space-y-6 text-gray-700 text-sm">
+            <p class="text-xs text-gray-500">{{ 'legal.privacy.effective_date'|trans }}: 2026-12-08</p>
+
+            <!-- Scope -->
+            <div class="bg-blue-50 border border-blue-200 p-3 rounded">
+                <h2 class="text-base font-semibold mb-2">{{ 'legal.privacy.scope'|trans }}</h2>
+                <p>{{ 'legal.privacy.scope_text'|trans }}</p>
+            </div>
+
+            <!-- Data Collection -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.data_collection.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li><strong>{{ 'legal.privacy.data_collection.strava_id'|trans }}</strong></li>
+                    <li><strong>{{ 'legal.privacy.data_collection.strava_activities'|trans }}</strong></li>
+                    <li><strong>{{ 'legal.privacy.data_collection.stream_data'|trans }}</strong></li>
+                    <li><strong>{{ 'legal.privacy.data_collection.profile_settings'|trans }}</strong></li>
+                    <li><strong>{{ 'legal.privacy.data_collection.oauth_tokens'|trans }}</strong></li>
+                </ul>
+            </div>
+
+            <!-- Data Usage -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.data_usage.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>{{ 'legal.privacy.data_usage.analysis'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_usage.visualization'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_usage.local_processing'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_usage.no_sharing'|trans }}</li>
+                </ul>
+            </div>
+
+            <!-- Data Storage -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.data_storage.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>{{ 'legal.privacy.data_storage.local_storage'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_storage.encryption'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_storage.retention'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_storage.deletion'|trans }}</li>
+                </ul>
+            </div>
+
+            <!-- Your Rights under GDPR -->
+            <div class="border-t pt-4 bg-green-50 p-3 rounded border border-green-200">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.data_rights.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>{{ 'legal.privacy.data_rights.access'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_rights.correction'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_rights.erasure'|trans }}</li>
+                    <li>{{ 'legal.privacy.data_rights.portability'|trans }}</li>
+                </ul>
+                <p class="mt-3 text-xs font-semibold">{{ 'legal.privacy.data_rights.contact_note'|trans }}</p>
+            </div>
+
+            <!-- Third Parties -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.third_parties.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>{{ 'legal.privacy.third_parties.strava'|trans }}</li>
+                    <li>{{ 'legal.privacy.third_parties.hosting'|trans }}</li>
+                </ul>
+            </div>
+
+            <!-- Security -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-3">{{ 'legal.privacy.security.title'|trans }}</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>{{ 'legal.privacy.security.encryption'|trans }}</li>
+                    <li>{{ 'legal.privacy.security.token_encryption'|trans }}</li>
+                    <li>{{ 'legal.privacy.security.local_control'|trans }}</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="border-t pt-4">
+                <h2 class="text-base font-semibold mb-2">{{ 'legal.privacy.contact.title'|trans }}</h2>
+                <p>{{ 'legal.privacy.contact.contact_text'|trans }}</p>
+            </div>
+
+            <div class="pt-4 border-t">
+                <a href="{{ path('about') }}" class="inline-block px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold rounded transition">
+                    {{ 'about.back_to_activities'|trans }}
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% include 'components/_footer.html.twig' %}
+{% endblock %}

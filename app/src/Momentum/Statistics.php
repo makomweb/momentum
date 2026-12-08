@@ -45,8 +45,6 @@ final readonly class Statistics
              * @return array<string, int>
              */
             static function (array $carry, Session $session): array {
-                assert(is_int($carry[$session->zone->value]));
-
                 $carry[$session->zone->value] = $carry[$session->zone->value] + $session->getSeconds();
 
                 return $carry;

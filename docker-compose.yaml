@@ -48,6 +48,9 @@ services:
     image: valkey/valkey:latest
     ports:
       - "6379:6379"
+    volumes:
+      - cache_data:/data
+    command: valkey-server --appendonly yes
     healthcheck:
       test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
@@ -112,6 +115,7 @@ services:
 
 volumes:
   db_data:
+  cache_data:
 
 networks:
   momentum:
