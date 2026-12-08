@@ -33,7 +33,7 @@ RUN install-php-extensions \
     intl \
     mysqli \
     pdo_mysql \
-    redis
+    redis@7.0
 
 # Copy vendor from builder (compiled dependencies)
 COPY --from=builder /app/vendor /app/vendor
