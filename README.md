@@ -61,59 +61,40 @@ Detailed performance analysis with training zones and time-based graphs.
 
 **Prerequisites:** Docker, Docker Compose, Make
 
-1. **Get Strava API credentials:**
-   - Go to [Strava Settings > API](https://www.strava.com/settings/api)
-   - Create a new app and note your Client ID & Secret
+1. **Get Strava API credentials** at [Strava Settings > API](https://www.strava.com/settings/api)
 
-2. **Setup environment:**
+2. **Setup:**
    ```bash
-   cp .env.dist .env.local
-   # Edit .env.local with your Strava credentials:
-   # STRAVA_CLIENT_ID=your_client_id
-   # STRAVA_CLIENT_SECRET=your_client_secret
-   # STRAVA_REDIRECT_URI=http://localhost:8080/exchange-token
+   cp .env.example .env.local
+   # Edit with Strava credentials & legal info (see .env for all options)
+   make boot      # First time setup
+   make up        # Start stack
    ```
 
-3. **Start the stack:**
-   ```bash
-   make boot      # First time: builds & starts everything
-   make up        # Subsequent runs
-   ```
-
-4. **Access the app:**
+3. **Access:**
    - Web UI: http://localhost:8080
    - Database: http://localhost:8085 (Adminer - user: `root`, password: `secret`)
-
-5. **Authorize Strava:**
-   - Click "Connect with Strava" on the login page
-   - Grant permissions
-   - Sync your activities
+   - Connect with Strava on the login page
 
 ### Production
 
-**Prerequisites:** Kubernetes cluster (K3s, EKS, GKE, etc.), kubectl, Helm 3+
+**Prerequisites:** Kubernetes + Helm 3+
 
-Momentum deploys on Kubernetes with automatic HTTPS via Let's Encrypt (DNS-01 challenge).
-
-#### Quick Deploy
+Deploy with Helm (see [Deployment Guide](./mkdocs/docs/operations/deployment.md)):
 
 ```bash
-# 1. Build and push Docker image
-docker build -f build/Dockerfile.app -t <your-registry>/momentum:latest .
-docker push <your-registry>/momentum:latest
-
-# 2. Install with Helm
-KUBECONFIG=/etc/rancher/k3s/k3s.yaml helm install momentum ./helm/momentum \
-  --set-string app.image=<your-registry>/momentum:latest \
-  --set-string app.secret="$(openssl rand -hex 32)" \
-  --set-string strava.clientId=YOUR_CLIENT_ID \
-  --set-string strava.clientSecret=YOUR_CLIENT_SECRET \
-  --set-string strava.redirectUri=https://www.your-domain.com/momentum/exchange-token \
-  --set-string ingress.enabled=true \
-  --set-string ingress.hostname=www.your-domain.com
+helm install momentum ./helm/momentum \
+  --set app.secret="$(openssl rand -hex 32)" \
+  --set strava.clientId=YOUR_ID \
+  --set strava.clientSecret=YOUR_SECRET \
+  --set strava.redirectUri=https://your-domain.com/exchange-token \
+  --set ingress.enabled=true \
+  --set ingress.hostname=your-domain.com \
+  --set legal.organizationName="Your Org" \
+  --set legal.contactEmail="legal@example.com"
 ```
 
-**Complete guide:** See [Operations > Deployment](./mkdocs/docs/operations/deployment.md)
+For complete setup: See [Operations > Deployment](./mkdocs/docs/operations/deployment.md)
 
 ---
 
@@ -221,67 +202,6 @@ The app follows **clean architecture** principles with enforced layer boundaries
 - **MySQL** for relational data (users, activities, metrics)
 - **Valkey** for caching (OAuth tokens, activity streams)
 - **Database migrations** via Doctrine
-
----
-
-## Configuration
-
-### Environment Variables
-
-**Development** (`.env` + `.env.local`):
-```
-APP_ENV=dev
-DATABASE_URL=mysql://root:secret@db:3306/app
-STRAVA_CLIENT_ID=your_id
-STRAVA_CLIENT_SECRET=your_secret
-STRAVA_REDIRECT_URI=http://localhost:8080/exchange-token
-```
-
-**Production** (Kubernetes secrets):
-```
-APP_ENV=prod
-SECURE_COOKIE=true
-CACHE_URL=valkey://redis:6379
-# ... plus all secrets in Kubernetes Secret resource
-```
-
-### Rate Limiting
-
-The API includes two-tier rate limiting:
-- **Per-IP**: 40 requests/10 minutes + 5 tokens/30 seconds
-- **Global**: 200 tokens/minute (protects from DDoS)
-
-See [Operations > Rate Limiting](./mkdocs/docs/operations/rate-limiting.md) for details.
-
----
-
-## Deployment
-
-### Local Development
-
-```bash
-# Complete setup
-make boot
-
-# Check health
-curl http://localhost:8080
-curl http://localhost:8080/health/ready
-```
-
-### Production (Kubernetes)
-
-**Quick start:**
-1. Prepare Kubernetes cluster with Traefik ingress controller
-2. Configure DNS for your domain
-3. Use Helm to deploy (see [Deployment Guide](./mkdocs/docs/operations/deployment.md))
-4. Enable automatic HTTPS via cert-manager
-
-**CI/CD:** GitLab Pipeline with automatic:
-- Tests & linting
-- Docker image build & push
-- Helm deployment (manual trigger)
-
-See [Deployment Guide](./mkdocs/docs/operations/deployment.md) for complete instructions.
 
 ---
 
