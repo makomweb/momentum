@@ -21,6 +21,11 @@ when@dev:
                 path: "%kernel.logs_dir%/chatbot.log"
                 level: debug
                 channels: ["chatbot"]
+            otel:
+                type: service
+                id: OpenTelemetry\Contrib\Logs\Monolog\Handler
+                level: info
+                channels: ["!event", "!doctrine", "!deprecation"]
 
 when@test:
     monolog:
@@ -53,3 +58,8 @@ when@prod:
                 path: "%kernel.logs_dir%/chatbot.log"
                 level: info
                 channels: ["chatbot"]
+            otel:
+                type: service
+                id: OpenTelemetry\Contrib\Logs\Monolog\Handler
+                level: info
+                channels: ["!event", "!doctrine", "!deprecation"]
