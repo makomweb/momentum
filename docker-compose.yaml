@@ -19,8 +19,8 @@ services:
 
   db:
     image: mysql:8.4
-    env_file:
-      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-secret}"
     ports:
       - "3306:3306"
     volumes:
@@ -34,13 +34,13 @@ services:
       - momentum
 
   composer:
+    profiles:
+      - tools
     build:
       context: .
       dockerfile: build/Dockerfile.composer
     volumes:
       - ./app:/app
-    depends_on:
-      - db
     networks:
       - momentum
     
@@ -62,8 +62,7 @@ services:
   db-admin:
     image: adminer:latest
     environment:
-      ADMINER_DEFAULT_SERVER: db
-    #restart: always
+      ADMINER_DEFAULT_SERVER: "${ADMINER_DEFAULT_SERVER:-db}"
     ports:
       - "8085:8080"
     depends_on:
@@ -113,9 +112,26 @@ services:
     networks:
       - momentum
 
+  otel-collector:
+    image: grafana/otel-lgtm:0.42.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "${GRAFANA_ADMIN_USER:-admin}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-admin}"
+    volumes:
+      - grafana_data:/data
+      - ./otel-collector-config.yaml:/otel-lgtm/otelcol-config.yaml:ro
+      - ./grafana/provisioning/dashboards/momentum.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/momentum.yaml:ro
+      - ./grafana/provisioning/dashboards/momentum:/otel-lgtm/grafana/conf/provisioning/dashboards/momentum:ro
+    networks:
+      - momentum
+    restart: unless-stopped
+
 volumes:
   db_data:
   cache_data:
+  grafana_data:
 
 networks:
   momentum:

@@ -20,6 +20,10 @@ deptrac:
         - type: classLike
           value: .*Psr\\.*
         - type: classLike
+          value: .*OpenTelemetry\\.*
+        - type: classLike
+          value: .*Monolog\\.*
+        - type: classLike
           value: .*Symfony\\.*
         - type: bool
           must:
@@ -44,6 +48,8 @@ deptrac:
           value: .*App\\Entity\\.*
         - type: classLike
           value: .*App\\Listener\\.*
+        - type: classLike
+          value: .*App\\Instrumentation\\.*
         - type: classLike
           value: .*App\\Repository\\.*
         - type: classLike
