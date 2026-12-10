@@ -1,4 +1,4 @@
-.PHONY: help build init symfony laravel up hint shell down composer-install maintain composer-update composer-require caddyfile logs open docker-push sa cs test arch qa cc clear cache-clear cache-pool-clear db create-database create-schema reset restart
+.PHONY: help build init symfony laravel init-env up hint shell down composer-install maintain composer-update composer-require caddyfile logs open docker-push sa cs test arch qa cc clear cache-clear cache-pool-clear db create-database create-schema reset restart
 
 help:
 	@echo ""
@@ -7,6 +7,7 @@ help:
 	@echo "╚════════════════════════════════════════════════════════════════════════════╝"
 	@echo ""
 	@echo "📦 SETUP & MANAGEMENT"
+	@echo "  init-env              📝 Create or complete the ignored .env file"
 	@echo "  boot                  ⚙️  Build images, install deps, start stack, init DB"
 	@echo "  up                    ⬆️  Start the stack"
 	@echo "  down                  ⬇️  Stop the stack"
@@ -46,13 +47,27 @@ help:
 	@echo ""
 
 
-boot: build composer-install up create-database create-schema
+boot: init-env build composer-install up create-database create-schema
+
+init-env:
+	@if [ ! -f .env ]; then \
+		cp .env.dist .env; \
+		echo "Created .env from .env.dist. Review credentials before continuing."; \
+	else \
+		while IFS= read -r line; do \
+			case "$$line" in ""|\#*) continue ;; esac; \
+			key="$${line%%=*}"; \
+			grep -q "^$$key=" .env || printf '%s\n' "$$line" >> .env; \
+		done < .env.dist; \
+		echo "Updated .env with missing defaults from .env.dist. Existing values were kept."; \
+	fi
 
 build:
 	@echo "Building Docker images..."
-	docker compose build
+	docker compose --profile tools build
 
 up:
+	@test -f .env || (echo "Missing .env. Run 'make init-env' or copy .env.dist to .env." && exit 1)
 	@echo "Starting the stack..."
 	docker compose up -d
 	@echo "Stack started!"
@@ -70,7 +85,7 @@ hint:
 
 shell:
 	@echo "Open shell on app container..."
-	docker compose exec -it app bash
+	docker compose run --rm --entrypoint bash app
 
 down:
 	@echo "Stopping the stack..."
@@ -96,30 +111,30 @@ db: create-database create-schema
 
 create-database:
 	@echo "Create database"
-	docker compose exec -it app bin/console doctrine:database:create --if-not-exists
+	docker compose run --rm -T --entrypoint php app bin/console doctrine:database:create --if-not-exists
 
 create-schema:
 	@echo "Create database schema"
-	docker compose exec -it app bin/console doctrine:schema:update --force
+	docker compose run --rm -T --entrypoint php app bin/console doctrine:schema:update --force
 
 logs:
 	docker compose logs -f app
 
 sa:
 	@echo "Run static code analysis..."
-	docker compose exec -it app vendor/bin/phpstan analyse --memory-limit=1G
+	docker compose run --rm -T --entrypoint php composer vendor/bin/phpstan analyse --memory-limit=1G
 
 cs:
 	@echo "Fix code style..."
-	docker compose exec -it app vendor/bin/php-cs-fixer fix
+	docker compose run --rm --entrypoint php composer vendor/bin/php-cs-fixer fix
 
 test:
 	@echo "Run tests..."
-	docker compose exec -it app bin/phpunit
+	docker compose run --rm --entrypoint php composer bin/phpunit
 
 arch:
 	@echo "Run architecture tests..."
-	docker compose exec -it app vendor/bin/deptrac  analyse --report-uncovered
+	docker compose run --rm -T --entrypoint php composer vendor/bin/deptrac analyse --report-uncovered
 
 qa: sa cs test arch
 
@@ -129,11 +144,11 @@ clear: cache-clear cache-pool-clear
 
 cache-clear:
 	@echo "Clearing Symfony application cache..."
-	docker compose exec -it app bin/console cache:clear
+	docker compose run --rm -T --entrypoint php app bin/console cache:clear
 
 cache-pool-clear:
 	@echo "Clearing cache pools..."
-	docker compose exec -it app bin/console cache:pool:clear --all
+	docker compose run --rm -T --entrypoint php app bin/console cache:pool:clear --all
 
 reset: restart
 restart:
