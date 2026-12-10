@@ -74,6 +74,30 @@ services:
         arguments:
             $appSecret: '%app.secret%'
 
+    OpenTelemetry\API\Trace\TracerProviderInterface:
+        factory: ['OpenTelemetry\API\Globals', 'tracerProvider']
+
+    OpenTelemetry\API\Metrics\MeterProviderInterface:
+        factory: ['OpenTelemetry\API\Globals', 'meterProvider']
+
+    OpenTelemetry\API\Logs\LoggerProviderInterface:
+        factory: ['OpenTelemetry\API\Globals', 'loggerProvider']
+
+    OpenTelemetry\Contrib\Logs\Monolog\Handler:
+        arguments:
+            $loggerProvider: '@OpenTelemetry\API\Logs\LoggerProviderInterface'
+            $level: info
+
+    App\Instrumentation\MessengerTelemetryMiddleware:
+        tags:
+            - { name: messenger.middleware, bus: messenger.bus.default }
+
+    App\Instrumentation\ObservabilityService:
+        arguments:
+            $tracerProvider: '@OpenTelemetry\API\Trace\TracerProviderInterface'
+            $meterProvider: '@OpenTelemetry\API\Metrics\MeterProviderInterface'
+            $loggerProvider: '@OpenTelemetry\API\Logs\LoggerProviderInterface'
+
     # Inject env vars into config
     App\AI\Config:
         arguments:
