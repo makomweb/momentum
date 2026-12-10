@@ -9,9 +9,7 @@ RUN apt-get update && apt-get install -y \
 RUN docker-php-ext-install \
     intl \
     mysqli \
-    pdo_mysql && \
-    pecl install redis && \
-    docker-php-ext-enable redis
+    pdo_mysql
 
 COPY app /app
 

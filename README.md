@@ -65,10 +65,10 @@ Detailed performance analysis with training zones and time-based graphs.
 
 2. **Setup:**
    ```bash
-   cp .env.example .env.local
-   # Edit with Strava credentials & legal info (see .env for all options)
-   make boot      # First time setup
-   make up        # Start stack
+   make init-env  # Creates the ignored .env from .env.dist
+   # Edit .env with Strava credentials & legal info
+   make boot      # First-time build and database setup
+   make up        # Start stack on subsequent runs
    ```
 
 3. **Access:**
