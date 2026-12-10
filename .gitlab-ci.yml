@@ -93,8 +93,8 @@ build-image:
     - phpunit
     - deptrac
   rules:
-    # Push image only after merge (push pipeline) to master
-    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE == "push"'
+    # Push image only after merge (push pipeline) to main
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
       when: manual
   script:
     - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
@@ -107,8 +107,8 @@ deploy:
   needs:
     - build-image
   rules:
-    # Deploy only after merge (push pipeline) to master
-    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE == "push"'
+    # Deploy only after merge (push pipeline) to main
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
   environment:
     name: production
     kubernetes:
