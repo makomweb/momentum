@@ -12,7 +12,17 @@ framework:
         pools:
             # Dedicated cache pool for Strava OAuth tokens with longer TTL
             cache.strava_token:
-                default_lifetime: 3600  # 1 hour default TTL
+                default_lifetime: 3600  # 1 hour default TTL (production)
+
+when@dev:
+    framework:
+        cache:
+            pools:
+                # Shorter TTL for faster testing in dev environment
+                # Use Redis adapter like production to observe Valkey behavior
+                cache.strava_token:
+                    adapter: cache.adapter.redis
+                    default_lifetime: 60  # 1 minute for quick testing
 
 when@test:
     framework:

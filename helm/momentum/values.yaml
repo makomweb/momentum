@@ -34,6 +34,16 @@ strava:
   clientSecret: "" # set via CI/helm --set
   redirectUri: ""   # set via CI/helm --set
 
+legal:
+  organizationName: "" # set via CI/helm --set
+  organizationAddress: "" # set via CI/helm --set
+  organizationCity: "" # set via CI/helm --set
+  organizationPostalCode: "" # set via CI/helm --set
+  organizationCountry: "" # set via CI/helm --set
+  contactEmail: "" # set via CI/helm --set
+  contactPhone: "" # set via CI/helm --set
+  dataProtectionOfficer: "" # optional, set via CI/helm --set
+
 ingress:
   enabled: false
   hostname: "" # set via CI/helm --set
@@ -49,10 +59,37 @@ ingress:
 #   --set app.secret="$(openssl rand -hex 32)" \
 #   --set strava.clientId=_ENTER_CLIENT_ID_HERE_ \
 #   --set strava.clientSecret=_ENTER_CLIENT_SECRET_HERE_ \
-#   --set strava.redirectUri=http://YOUR_IP:31228/exchange-token
+#   --set strava.redirectUri=http://YOUR_IP:31228/exchange-token \
+#   --set legal.organizationName="Your Organization" \
+#   --set legal.organizationAddress="123 Main Street" \
+#   --set legal.organizationCity="Berlin" \
+#   --set legal.organizationPostalCode="10115" \
+#   --set legal.organizationCountry="Germany" \
+#   --set legal.contactEmail="contact@example.com" \
+#   --set legal.contactPhone="+49 30 1234567"
 #
 # WITH INGRESS & TRAEFIK DNS-01 SSL (Let's Encrypt):
 # helm install momentum ./helm/momentum \
+#   --set app.pullPolicy=Always \
+#   --set app.secret="$(openssl rand -hex 32)" \
+#   --set ingress.enabled=true \
+#   --set ingress.hostname=www.your-domain.com \
+#   --set strava.clientId=_ENTER_CLIENT_ID_HERE_ \
+#   --set strava.clientSecret=_ENTER_CLIENT_SECRET_HERE_ \
+#   --set strava.redirectUri=https://www.your-domain.com/momentum/exchange-token \
+#   --set legal.organizationName="Your Organization" \
+#   --set legal.organizationAddress="123 Main Street" \
+#   --set legal.organizationCity="Berlin" \
+#   --set legal.organizationPostalCode="10115" \
+#   --set legal.organizationCountry="Germany" \
+#   --set legal.contactEmail="contact@example.com" \
+#   --set legal.contactPhone="+49 30 1234567"
+#
+# To UPDATE existing deployment:
+# helm upgrade momentum ./helm/momentum \
+#   --set legal.organizationName="Your Organization" \
+#   --set legal.contactEmail="contact@example.com" \
+#   ...other values...
 #   --set app.pullPolicy=Always \
 #   --set app.secret="$(openssl rand -hex 32)" \
 #   --set ingress.enabled=true \

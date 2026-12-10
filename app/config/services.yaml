@@ -17,6 +17,14 @@ parameters:
     ai_embeddings_model: '%env(string:AI_EMBEDDINGS_MODEL)%'
     activity_stream_cache_dir: '%kernel.project_dir%/var'
     remember_me_lifetime: 2592000  # 30 days in seconds
+    legal.organization_name: '%env(string:LEGAL_ORGANIZATION_NAME)%'
+    legal.address: '%env(string:LEGAL_ORGANIZATION_ADDRESS)%'
+    legal.city: '%env(string:LEGAL_ORGANIZATION_CITY)%'
+    legal.postal_code: '%env(string:LEGAL_ORGANIZATION_POSTAL_CODE)%'
+    legal.country: '%env(string:LEGAL_ORGANIZATION_COUNTRY)%'
+    legal.contact_email: '%env(string:LEGAL_CONTACT_EMAIL)%'
+    legal.contact_phone: '%env(string:LEGAL_CONTACT_PHONE)%'
+    legal.data_protection_officer: '%env(string:LEGAL_DATA_PROTECTION_OFFICER)%'
 
 services:
     # default configuration for services in *this* file
@@ -79,8 +87,9 @@ services:
     App\Strava\API\TokenCacheInterface:
         alias: App\Strava\TokenCache
 
-    # add more service definitions when explicit configuration is needed
-    # please note that last definitions always *replace* previous ones
+    App\AI\RAG\NeuronAdapter:
+        arguments:
+            $vectorStoreDirectory: '%kernel.project_dir%/var/vector_store'
 
 when@test:
     services:
@@ -94,11 +103,8 @@ when@test:
 
 when@dev:
     services:
-        App\Strava\DebugTokenCache:
-            arguments:
-                $directory: '%kernel.project_dir%/var/debug_token_cache'
-                $serializer: '@serializer'
-
+        # Use real TokenCache with Valkey in dev for testing Remember-Me flow
+        # This allows us to observe TTL countdown and token refresh behavior
         App\Strava\API\TokenCacheInterface:
-            alias: App\Strava\DebugTokenCache
+            alias: App\Strava\TokenCache
 

@@ -132,5 +132,13 @@ deploy:
       helm upgrade momentum /tmp/helm/momentum \
         --reuse-values \
         --set-string app.image=makomweb/momentum:$CI_COMMIT_SHA \
-        --set-string app.pullPolicy=Always
+        --set-string app.pullPolicy=Always \
+        --set-string legal.organizationName="${LEGAL_ORGANIZATION_NAME:-}" \
+        --set-string legal.organizationAddress="${LEGAL_ORGANIZATION_ADDRESS:-}" \
+        --set-string legal.organizationCity="${LEGAL_ORGANIZATION_CITY:-}" \
+        --set-string legal.organizationPostalCode="${LEGAL_ORGANIZATION_POSTAL_CODE:-}" \
+        --set-string legal.organizationCountry="${LEGAL_ORGANIZATION_COUNTRY:-}" \
+        --set-string legal.contactEmail="${LEGAL_CONTACT_EMAIL:-}" \
+        --set-string legal.contactPhone="${LEGAL_CONTACT_PHONE:-}" \
+        --set-string legal.dataProtectionOfficer="${LEGAL_DATA_PROTECTION_OFFICER:-}"
       '"
