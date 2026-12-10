@@ -182,14 +182,14 @@ Ensure these are set in **GitLab Project > Settings > CI/CD > Variables**:
 | `DOCKERHUB_USERNAME` | Docker Hub username | `<your-dockerhub-username>` |
 | `DOCKERHUB_TOKEN` | Docker Hub access token | (from Docker Hub account settings) |
 
-**Protected?** Yes - these should only be available on protected branches (master).
+**Protected?** Yes - these should only be available on protected branches (main).
 
 **⚠️ Secret Variables**: `SSH_PRIVATE_KEY` and `DOCKERHUB_TOKEN` are sensitive. GitLab encrypts them and prevents them from appearing in logs.
 
 ### Deployment Workflow
 
 ```
-Merge to master
+Merge to main
     ↓
 GitLab CI Pipeline runs:
   1. qa stage        - Run tests/lint
@@ -204,7 +204,7 @@ New pods deployed with latest code
 ### Manual Deployment Trigger
 
 1. Go to **GitLab Project > CI/CD > Pipelines**
-2. Find the pipeline for your merge to master
+2. Find the pipeline for your merge to main
 3. Click **play button** on `deploy` job
 4. Wait for deployment to complete
 
@@ -489,7 +489,7 @@ kubectl rollout status deployment/momentum-app
 ### Branch Protection
 
 - GitLab CI/CD protected variables are **only available on protected branches**
-- Protect `master` branch to prevent unauthorized deployments
+- Protect `main` branch to prevent unauthorized deployments
 - Require approval before merging changes to deployment configuration
 
 ### Key Rotation
