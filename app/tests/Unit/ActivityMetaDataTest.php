@@ -12,6 +12,21 @@ use PHPUnit\Framework\TestCase;
 class ActivityMetaDataTest extends TestCase
 {
     #[Test]
+    public function unsupported_activity_type_is_renderable(): void
+    {
+        $data = self::create([
+            'type' => 'Workout',
+            'average_speed' => 2.5,
+            'max_speed' => 3.5,
+        ]);
+
+        self::assertTrue($data->hasVelocity());
+        self::assertFalse($data->hasSpeed());
+        self::assertFalse($data->usesPaceZones());
+        self::assertSame('activity.label_speed', $data->getLabel());
+    }
+
+    #[Test]
     #[DataProvider('provideTestData')]
     public function format_moving_time(ActivityMetaData $data, string $expected): void
     {
