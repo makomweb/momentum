@@ -81,8 +81,7 @@ final class ActivityFilter extends AbstractExtension
 
         return match ($type) {
             'Run', 'Walk', 'Hike', 'Swim', 'RockClimbing' => self::getVelocityBounds($activity)['max'],
-            'Yoga' => Pace::ZERO()->value,
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $type)),
+            default => Pace::ZERO()->value,
         };
     }
 
@@ -96,7 +95,7 @@ final class ActivityFilter extends AbstractExtension
 
         return match ($type) {
             'Run', 'Walk', 'Hike', 'Swim', 'RockClimbing' => self::getVelocityBounds($activity)['min'],
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $type)),
+            default => Speed::ZERO()->value,
         };
     }
 
@@ -117,7 +116,10 @@ final class ActivityFilter extends AbstractExtension
                 'name' => $this->translator->trans('activity.label_speed'),
                 'unit' => SpeedUnit::KILOMETERS_PER_HOUR->value,
             ],
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $type)),
+            default => [
+                'name' => $this->translator->trans('activity.label_speed'),
+                'unit' => SpeedUnit::METERS_PER_SECOND->value,
+            ],
         };
 
         return $this->translator->trans('activity.velocity_diagram_y_axis_label', $data);

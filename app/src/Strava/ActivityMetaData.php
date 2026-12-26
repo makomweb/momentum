@@ -64,7 +64,7 @@ final readonly class ActivityMetaData
         $key = match ($type) {
             'Run', 'Walk', 'Hike', 'RockClimbing' => 'activity.label_pace',
             'Ride', 'Swim' => 'activity.label_speed',
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $this->getActivityType())),
+            default => 'activity.label_speed',
         };
 
         return $this->translator->trans($key);
@@ -76,8 +76,7 @@ final readonly class ActivityMetaData
 
         $key = match ($type) {
             'Run', 'Walk', 'Hike', 'RockClimbing' => 'activity.pace_over_time',
-            'Swim', 'Ride' => 'activity.speed_over_time',
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $this->getActivityType())),
+            default => 'activity.speed_over_time',
         };
 
         return $this->translator->trans($key);
@@ -89,8 +88,7 @@ final readonly class ActivityMetaData
 
         $key = match ($type) {
             'Run', 'Walk', 'Hike', 'RockClimbing' => 'activity.pace',
-            'Swim', 'Ride' => 'activity.speed',
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $this->getActivityType())),
+            default => 'activity.speed',
         };
 
         return $this->translator->trans($key);
@@ -102,8 +100,7 @@ final readonly class ActivityMetaData
 
         $key = match ($type) {
             'Run', 'Walk', 'Hike', 'RockClimbing' => 'activity.pace',
-            'Swim', 'Ride' => 'activity.speed',
-            default => throw new \InvalidArgumentException(sprintf('Actitiy type "%s" is not supported!', $this->getActivityType())),
+            default => 'activity.speed',
         };
 
         return $this->translator->trans($key);
@@ -114,8 +111,8 @@ final readonly class ActivityMetaData
         $type = $this->getActivityType();
 
         return match ($type) {
-            'Run', 'Walk', 'Hike', 'Swim', 'RockClimbing' => false,
-            default /* , Ride */ => true,
+            'Ride' => true,
+            default => false,
         };
     }
 
